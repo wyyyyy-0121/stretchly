@@ -1,6 +1,5 @@
 import defaultBreakIdeas from './defaultBreakIdeas.js'
 import defaultMicrobreakIdeas from './defaultMicrobreakIdeas.js'
-import { insideFlatpak, insideWindowsStore, insideSnap, insideWindowsPortable } from './utils.js'
 
 export default {
   microbreakDuration: 20000,
@@ -13,6 +12,7 @@ export default {
   microbreakNotificationInterval: 10000,
   microbreak: true,
   break: true,
+  personalMode: true,
   microbreakStrictMode: false,
   breakStrictMode: false,
   morningHour: 6,
@@ -79,7 +79,7 @@ export default {
   resetBreaksShortcut: '',
   showTrayMenuInStrictMode: false,
   customPreferencesMessage: '',
-  disableAppUpdateFeatures: insideFlatpak() || insideWindowsStore() || insideSnap() || insideWindowsPortable(),
+  disableAppUpdateFeatures: true,
   hidePreferencesFileLocation: false,
   hideStrictModePreferences: false,
   miniBreakManualFinish: false,

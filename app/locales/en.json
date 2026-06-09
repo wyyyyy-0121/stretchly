@@ -49,6 +49,7 @@
       "allScreens": "Shows breaks on all monitors",
       "monitorIdleTime": "Monitor system idle time (breaks are paused if system is idle).",
       "monitorDnd": "Show breaks even in Do Not Disturb mode",
+      "pauseForFullscreenApps": "Delay breaks while a fullscreen app or game is active",
       "language": "Select language:",
       "restoreDefaults": "Restore defaults"
     },

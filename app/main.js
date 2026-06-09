@@ -1488,7 +1488,7 @@ function getTrayMenuTemplate () {
     }
   })
 
-  if (global.isContributor) {
+  if (global.isContributor && !settings.get('personalMode')) {
     trayMenu.push({
       label: i18next.t('main.contributorPreferences'),
       click: function () {

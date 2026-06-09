@@ -14,6 +14,12 @@ window.onload = async (e) => {
     document.querySelector('#checkNewVersion').closest('div').classList.add('hidden')
   }
 
+  if (settings.personalMode) {
+    document.querySelectorAll('[data-personal-hide], .heart').forEach(element => {
+      element.classList.add('hidden')
+    })
+  }
+
   if (settings.hideStrictModePreferences) {
     document.querySelectorAll('[data-strict-mode]').forEach(element => {
       element.classList.add('hidden')
@@ -113,10 +119,6 @@ window.onload = async (e) => {
     setWindowHeight()
   })
 
-  window.stretchly.onEnableContributorPreferences(() => {
-    showContributorPreferencesButton()
-  })
-
   const showContributorPreferencesButton = () => {
     document.querySelectorAll('.contributor').forEach((item) => {
       item.classList.remove('hidden')
@@ -130,18 +132,26 @@ window.onload = async (e) => {
     setWindowHeight()
   }
 
-  if (await window.global.getValue('isContributor')) {
+  if (!settings.personalMode) {
+    window.stretchly.onEnableContributorPreferences(() => {
+      showContributorPreferencesButton()
+    })
+  }
+
+  if (!settings.personalMode && await window.global.getValue('isContributor')) {
     showContributorPreferencesButton()
   }
 
-  document.querySelector('[name="contributorPreferences"]').onclick = (event) => {
-    event.preventDefault()
-    window.stretchly.openContributorPreferences()
-  }
+  if (!settings.personalMode) {
+    document.querySelector('[name="contributorPreferences"]').onclick = (event) => {
+      event.preventDefault()
+      window.stretchly.openContributorPreferences()
+    }
 
-  document.querySelector('[name="syncPreferences"]').onclick = (event) => {
-    event.preventDefault()
-    window.stretchly.openSyncPreferences()
+    document.querySelector('[name="syncPreferences"]').onclick = (event) => {
+      event.preventDefault()
+      window.stretchly.openSyncPreferences()
+    }
   }
 
   document.querySelector('.debug button').onclick = async (event) => {
@@ -280,26 +290,28 @@ window.onload = async (e) => {
     }
   })
 
-  document.querySelector('[name="becomeContributor"]').onclick = () => {
-    window.electronApi.openExternal('https://hovancik.net/stretchly/sponsor')
-  }
-
-  document.querySelector('[name="alreadyContributor"]').onclick = () => {
-    document.querySelectorAll('.become').forEach((item) => {
-      item.classList.add('hidden')
-    })
-    document.querySelectorAll('.authenticate').forEach((item) => {
-      item.classList.remove('hidden')
-    })
-    setWindowHeight()
-  }
-
-  document.querySelectorAll('.authenticate a').forEach((button) => {
-    button.onclick = (event) => {
-      event.preventDefault()
-      window.stretchly.openContributorAuth(button.dataset.provider)
+  if (!settings.personalMode) {
+    document.querySelector('[name="becomeContributor"]').onclick = () => {
+      window.electronApi.openExternal('https://hovancik.net/stretchly/sponsor')
     }
-  })
+
+    document.querySelector('[name="alreadyContributor"]').onclick = () => {
+      document.querySelectorAll('.become').forEach((item) => {
+        item.classList.add('hidden')
+      })
+      document.querySelectorAll('.authenticate').forEach((item) => {
+        item.classList.remove('hidden')
+      })
+      setWindowHeight()
+    }
+
+    document.querySelectorAll('.authenticate a').forEach((button) => {
+      button.onclick = (event) => {
+        event.preventDefault()
+        window.stretchly.openContributorAuth(button.dataset.provider)
+      }
+    })
+  }
 
   document.querySelector('.version').innerHTML = await window.stretchly.getVersion()
   if (!settings.disableAppUpdateFeatures) {

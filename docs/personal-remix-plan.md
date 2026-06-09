@@ -48,11 +48,13 @@ Shallow git clone is the better choice for this work because we need to change b
 
 ## Current Personal Changes
 
+- Personal mode is enabled by default and hides donation/contributor/sync entry points.
 - Default first-run welcome window is disabled.
 - Default update checks and new-version notification are disabled.
 - App defaults to tray-visible and autostart enabled.
 - Break windows default to large non-fullscreen panels.
 - A fullscreen app guard delays notifications and break windows while a fullscreen app is active.
+- Fullscreen guard can be toggled from the main preferences screen.
 - Break UI is restyled as a ZZZ-inspired task panel.
 
 ## Fullscreen/Game Behavior
@@ -60,6 +62,12 @@ Shallow git clone is the better choice for this work because we need to change b
 The current guard checks whether the foreground window occupies a display. If it does, Stretchly delays the scheduled break by `fullscreenPauseRetryInterval` and tries again later.
 
 This intentionally does not inject into games, read game memory, or hook rendering APIs. If a game does not occupy the full display but should still suppress breaks, add it through Stretchly's app exclusion feature.
+
+## Verification Notes
+
+The project was verified only with non-GUI commands. Electron was not started, so no break window, preferences window, or system popup was opened during verification.
+
+Full `npm ci`, `npm run lint`, and `npm test` need a Linux npm in this WSL environment. The current PATH resolves `npm` to `/mnt/d/Apps/node/npm`, which invokes Windows `cmd.exe` and fails on the WSL UNC path.
 
 ## Wallpaper Assets
 
