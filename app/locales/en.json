@@ -210,6 +210,7 @@
     "indefinitely": "Indefinitely",
     "dndMode": "Do Not Disturb is on",
     "appExclusion": "App exclusion rule",
+    "fullscreenApp": "Fullscreen app active",
     "nextLongBreak": "Next Long break",
     "nextMiniBreak": "Next Mini break",
     "afterMiniBreak_one": "after {{count}} Mini break",

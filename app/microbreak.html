@@ -12,13 +12,19 @@
     <link rel="stylesheet" type="text/css" href="css/break.css">
   </head>
   <body>
-    <div class="breaks">
-      <div>
-        <div class="microbreak-idea" dir="auto"></div>
-        <progress id='progress' max="10000" aria-hidden="true"></progress>
-        <span id='progress-time' aria-hidden="true"></span>
+    <div class="breaks zzz-breaks" data-break-kind="mini">
+      <div class="zzz-panel">
+        <div class="zzz-panel-header">
+          <span class="zzz-kicker">Proxy Quick Task</span>
+          <span class="zzz-status">Mini Break</span>
+        </div>
+        <div class="microbreak-idea zzz-title" dir="auto"></div>
+        <div class="zzz-progress">
+          <progress id='progress' max="10000" aria-hidden="true"></progress>
+          <span id='progress-time' aria-hidden="true"></span>
+        </div>
       </div>
-      <div>
+      <div class="zzz-actions">
         <a id="postpone" class="tooltip top hidden">
           <span data-i18next="break.postpone"></span>
           <img src="images/breaks/break-postpone.svg" />
@@ -35,7 +41,7 @@
           <span class="tiptext"></span>
         </a>
       </div>
-      <div>
+      <div class="zzz-clock">
       </div>
     </div>
   </body>

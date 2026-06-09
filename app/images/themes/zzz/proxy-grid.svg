@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#08090d"/>
+  <path d="M0 800 520 530l420 120 360-310 620 210v530H0Z" fill="#161922"/>
+  <path d="M0 0h1920v1080H0z" fill="url(#scan)"/>
+  <path d="m-180 880 620-380 305 90 370-310 985 320" fill="none" stroke="#f7e94b" stroke-width="18" stroke-linejoin="round" opacity=".75"/>
+  <path d="m-120 1015 660-390 290 86 402-298 846 258" fill="none" stroke="#22d3ee" stroke-width="7" stroke-linejoin="round" opacity=".9"/>
+  <path d="M1220 130h520v210h-520z" fill="#f7e94b" opacity=".96"/>
+  <path d="M1275 182h410v34h-410zM1275 247h310v26h-310z" fill="#101014"/>
+  <path d="M1580 695h230v230h-230z" fill="#101014" stroke="#f7e94b" stroke-width="10"/>
+  <path d="m1615 730 160 160m0-160-160 160" stroke="#f7e94b" stroke-width="16"/>
+  <g opacity=".34" stroke="#ffffff" stroke-width="1">
+    <path d="M0 120h1920M0 240h1920M0 360h1920M0 480h1920M0 600h1920M0 720h1920M0 840h1920M0 960h1920"/>
+    <path d="M120 0v1080M240 0v1080M360 0v1080M480 0v1080M600 0v1080M720 0v1080M840 0v1080M960 0v1080M1080 0v1080M1200 0v1080M1320 0v1080M1440 0v1080M1560 0v1080M1680 0v1080M1800 0v1080"/>
+  </g>
+  <defs>
+    <pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="transparent"/>
+      <rect y="0" width="8" height="1" fill="#fff" opacity=".08"/>
+    </pattern>
+  </defs>
+</svg>

@@ -13,6 +13,7 @@ class BreaksPlanner extends EventEmitter {
     this.postponesNumber = 0
     this.scheduler = null
     this.isPaused = false
+    this.fullscreenDelayed = false
     this.naturalBreaksManager = new NaturalBreaksManager(settings)
     this.dndManager = new DndManager(settings)
     this.appExclusionsManager = new AppExclusionsManager(settings)
@@ -204,6 +205,19 @@ class BreaksPlanner extends EventEmitter {
     this.scheduler = new Scheduler(() => this.emit('startBreak'), delay, 'startBreak')
     this.scheduler.plan()
     this.emit('updateToolTip')
+  }
+
+  delayScheduledBreak (scheduledBreakType, delay) {
+    this.scheduler.cancel()
+    const eventName = `start${scheduledBreakType.charAt(0).toUpperCase() + scheduledBreakType.slice(1)}`
+    this.scheduler = new Scheduler(() => this.emit(eventName), delay, eventName)
+    this.fullscreenDelayed = true
+    this.scheduler.plan()
+    this.emit('updateToolTip')
+  }
+
+  clearFullscreenDelay () {
+    this.fullscreenDelayed = false
   }
 
   clear () {

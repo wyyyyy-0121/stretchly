@@ -29,6 +29,7 @@ import { registerBreakShortcuts } from './utils/breakShortcuts.js'
 import defaultSettings from './utils/defaultSettings.js'
 import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
+import FullscreenGuard from './utils/fullscreenGuard.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -74,6 +75,7 @@ let breakPlanner
 let appIcon = null
 let autostartManager = null
 let displayManager = null
+let fullscreenGuard = null
 let processWin = null
 let microbreakWins = null
 let breakWins = null
@@ -391,6 +393,7 @@ async function initialize (isAppStart = true) {
   }
 
   displayManager = new DisplayManager(settings)
+  fullscreenGuard = new FullscreenGuard(settings)
 
   startI18next()
   startProcessWin()
@@ -689,14 +692,28 @@ function checkVersion () {
   }
 }
 
-function startMicrobreakNotification () {
+async function shouldDelayForFullscreen (scheduledBreakType) {
+  if (!fullscreenGuard) return false
+  const fullscreenAppActive = await fullscreenGuard.isFullscreenAppActive()
+  if (!fullscreenAppActive) return false
+
+  const delay = settings.get('fullscreenPauseRetryInterval')
+  breakPlanner.delayScheduledBreak(scheduledBreakType, delay)
+  log.info(`Stretchly: delaying ${scheduledBreakType} because a fullscreen app is active`)
+  updateTray()
+  return true
+}
+
+async function startMicrobreakNotification () {
+  if (await shouldDelayForFullscreen('microbreak')) return
   showNotification(i18next.t('main.microbreakIn', { seconds: settings.get('microbreakNotificationInterval') / 1000 }))
   log.info('Stretchly: showing Mini break notification')
   breakPlanner.nextBreakAfterNotification()
   updateTray()
 }
 
-function startBreakNotification () {
+async function startBreakNotification () {
+  if (await shouldDelayForFullscreen('break')) return
   showNotification(i18next.t('main.breakIn', { seconds: settings.get('breakNotificationInterval') / 1000 }))
   log.info('Stretchly: showing Long break notification')
   breakPlanner.nextBreakAfterNotification()
@@ -719,12 +736,14 @@ function getBlurredBackgroundWindowOptions () {
   }
 }
 
-function startMicrobreak () {
+async function startMicrobreak () {
   // don't start another break if break running
   if (microbreakWins) {
     log.warn('Stretchly: Mini break already running, not starting Mini break')
     return
   }
+  if (await shouldDelayForFullscreen('microbreak')) return
+  breakPlanner.clearFullscreenDelay()
 
   const breakDuration = settings.get('microbreakDuration')
   const strictMode = settings.get('microbreakStrictMode')
@@ -885,11 +904,13 @@ function startMicrobreak () {
   }
 }
 
-function startBreak () {
+async function startBreak () {
   if (breakWins) {
     log.warn('Stretchly: Long break already running, not starting Long break')
     return
   }
+  if (await shouldDelayForFullscreen('break')) return
+  breakPlanner.clearFullscreenDelay()
 
   const breakDuration = settings.get('breakDuration')
   const strictMode = settings.get('breakStrictMode')

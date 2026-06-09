@@ -5,6 +5,7 @@ class StatusMessages {
     this.reference = breakPlanner.scheduler.reference
     this.doNotDisturb = breakPlanner.dndManager.isOnDnd
     this.appExclusionPause = breakPlanner.appExclusionsManager.isSchedulerCleared
+    this.fullscreenDelayed = breakPlanner.fullscreenDelayed
     this.timeLeft = breakPlanner.scheduler.timeLeft
     this.timeToNextBreak = breakPlanner.timeToNextBreak
     this.isPaused = breakPlanner.isPaused
@@ -40,6 +41,11 @@ class StatusMessages {
 
     if (this.appExclusionPause) {
       message += this.i18next.t('statusMessages.paused') + ' - ' + this.i18next.t('statusMessages.appExclusion')
+      return message
+    }
+
+    if (this.fullscreenDelayed) {
+      message += this.i18next.t('statusMessages.paused') + ' - ' + this.i18next.t('statusMessages.fullscreenApp')
       return message
     }
 
