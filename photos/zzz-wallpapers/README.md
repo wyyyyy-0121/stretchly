@@ -8,7 +8,7 @@ This folder is for preview assets before moving a chosen image into the app them
   - Size: 2560x1440
   - Source page: `https://zenless-zone-zero.fandom.com/wiki/Wallpaper_Collection`
   - Direct URL used: `https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a4/Wallpaper_Collection_001_-_05.png/revision/latest?cb=20230130022306`
-  - Note: good horizontal candidate for the app background.
+  - Note: selected as the current app background at `app/images/themes/zzz/gentle-house.webp`.
 
 - `april-2024-calendar-desktop.webp`
   - Size: 2560x1440

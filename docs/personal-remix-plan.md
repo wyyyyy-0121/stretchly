@@ -55,7 +55,7 @@ Shallow git clone is the better choice for this work because we need to change b
 - Break windows default to large non-fullscreen panels.
 - A fullscreen app guard delays notifications and break windows while a fullscreen app is active.
 - Fullscreen guard can be toggled from the main preferences screen.
-- Break UI is restyled as a ZZZ-inspired task panel.
+- Break UI is restyled as a ZZZ-inspired task panel using `app/images/themes/zzz/gentle-house.webp`.
 
 ## Fullscreen/Game Behavior
 
@@ -71,4 +71,4 @@ Full `npm ci`, `npm run lint`, and `npm test` need a Linux npm in this WSL envir
 
 ## Wallpaper Assets
 
-Preview/download notes live in `photos/zzz-wallpapers/`. The app currently uses `app/images/themes/zzz/proxy-grid.svg` as a local placeholder background. After choosing a wallpaper, put it under `app/images/themes/zzz/` and change the `url(...)` in `app/css/break.css`.
+Preview/download notes live in `photos/zzz-wallpapers/`. The app currently uses `app/images/themes/zzz/gentle-house.webp` with `app/images/themes/zzz/proxy-grid.svg` as a fallback. After choosing a different wallpaper, put it under `app/images/themes/zzz/` and change the `url(...)` in `app/css/break.css`.
