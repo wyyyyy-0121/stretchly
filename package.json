@@ -36,8 +36,8 @@
   },
   "homepage": "https://hovancik.net/stretchly",
   "build": {
-    "appId": "net.hovancik.stretchly",
-    "productName": "Stretchly",
+    "appId": "moe.ayaka.stretchly.zzzbreak",
+    "productName": "Stretchly ZZZ Break",
     "dmg": {
       "icon": "build/icon.icns",
       "iconSize": 128,
@@ -94,8 +94,8 @@
       "identityName": "33881JanHovancik.stretchly",
       "publisher": "CN=35004EDA-CCDD-4304-A014-784D754E043F",
       "publisherDisplayName": "Jan Hovancik",
-      "applicationId": "Stretchly",
-      "displayName": "Stretchly"
+      "applicationId": "StretchlyZZZBreak",
+      "displayName": "Stretchly ZZZ Break"
     },
     "win": {
       "target": [
@@ -158,9 +158,7 @@
     "i18next-fs-backend": "^2.6.5",
     "luxon": "^3.7.2",
     "meeussunmoon": "^3.1.0",
-    "node-desktop-idle-v2": "^1.1.23",
     "ps-list": "^9.0.0",
-    "semver": "^7.7.4",
-    "windows-focus-assist": "^1.4.0"
+    "semver": "^7.7.4"
   }
 }

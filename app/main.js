@@ -105,7 +105,7 @@ log.initialize({ preload: true })
 
 // https://stackoverflow.com/questions/65859634/notification-from-electron-shows-electron-app-electron/65863174#65863174
 if (process.platform === 'win32') {
-  app.setAppUserModelId('Stretchly')
+  app.setAppUserModelId('moe.ayaka.stretchly.zzzbreak')
 }
 
 const global = {

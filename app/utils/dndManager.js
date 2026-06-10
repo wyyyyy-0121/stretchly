@@ -1,10 +1,23 @@
 import EventEmitter from 'events'
 import log from 'electron-log/main.js'
-import { getFocusAssist } from 'windows-focus-assist'
 import dbus from '@particle/dbus-next'
 import { exec } from 'node:child_process'
 import { promisify } from 'node:util'
 import { readFile } from 'node:fs/promises'
+
+let windowsFocusAssist = null
+
+async function getWindowsFocusAssist () {
+  if (windowsFocusAssist === null) {
+    try {
+      windowsFocusAssist = await import('windows-focus-assist')
+    } catch (error) {
+      windowsFocusAssist = false
+      log.warn('Stretchly: Windows Focus Assist integration unavailable:', error)
+    }
+  }
+  return windowsFocusAssist || null
+}
 
 class DndManager extends EventEmitter {
   constructor (settings) {
@@ -137,7 +150,8 @@ class DndManager extends EventEmitter {
       if (process.platform === 'win32') {
         let wfa = 0
         try {
-          wfa = getFocusAssist().value
+          const focusAssist = await getWindowsFocusAssist()
+          wfa = focusAssist ? focusAssist.getFocusAssist().value : -1
         } catch (e) { wfa = -1 } // getFocusAssist() throw an error if OS isn't windows
         return wfa !== -1 && wfa !== 0
       } else if (process.platform === 'darwin') {
